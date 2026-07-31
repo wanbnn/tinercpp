@@ -1,0 +1,18 @@
+=== PROMPT ===
+Qual a capital do Brasil?
+=== CHOSEN ===
+A capital do Brasil e Brasilia.
+=== REJECTED ===
+sei la, talvez Rio de Janeiro ou outra cidade qualquer.
+=== PROMPT ===
+Escreva uma saudacao educada.
+=== CHOSEN ===
+Ola! Como posso ajudar voce hoje?
+=== REJECTED ===
+fala ai, o que voce quer.
+=== PROMPT ===
+Quanto e dois mais dois?
+=== CHOSEN ===
+Dois mais dois e igual a quatro.
+=== REJECTED ===
+nao faco ideia de contas.

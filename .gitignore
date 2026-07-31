@@ -1,0 +1,71 @@
+# Build systems and compiled artifacts
+/build/
+/build-*/
+/out/
+/dist/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_*
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.spv
+
+# Models, checkpoints and training outputs
+*.tnm
+*.tok
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.run.json
+*.log
+
+# Local corpora and downloaded datasets
+/datasets/
+/data/*
+!/data/README.md
+!/data/prefs_exemplo.txt
+*.parquet
+*.arrow
+
+# Generated reports
+/docs/**/*.html
+/docs/**/*.pdf
+
+# Test build output
+/tests/bin/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.user
+*.suo
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+

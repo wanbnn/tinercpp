@@ -1,0 +1,30 @@
+#version 450
+/* C[M,N] = A[M,K] * op(B) (+ bias[N])
+ *   transB==0: B é [K,N] ; transB!=0: B é [N,K] (usa B^T)
+ */
+layout(local_size_x = 16, local_size_y = 16) in;
+
+layout(std430, binding = 0) readonly  buffer Abuf  { float A[]; };
+layout(std430, binding = 1) readonly  buffer Bbuf  { float B[]; };
+layout(std430, binding = 2) readonly  buffer BIbuf { float bias[]; };
+layout(std430, binding = 3) writeonly buffer Cbuf  { float C[]; };
+
+layout(push_constant) uniform P {
+    int M, N, K, transB, hasBias;
+} p;
+
+void main() {
+    uint col = gl_GlobalInvocationID.x;
+    uint row = gl_GlobalInvocationID.y;
+    if (row >= uint(p.M) || col >= uint(p.N)) return;
+
+    float acc = 0.0;
+    uint K = uint(p.K), N = uint(p.N);
+    for (uint k = 0; k < K; ++k) {
+        float a = A[row * K + k];
+        float b = (p.transB != 0) ? B[col * K + k] : B[k * N + col];
+        acc += a * b;
+    }
+    if (p.hasBias != 0) acc += bias[col];
+    C[row * N + col] = acc;
+}

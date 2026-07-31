@@ -1,0 +1,31 @@
+BACKEND METAL (Apple) — esqueleto
+
+1) Kernel Metal (gemm.metal):
+
+   #include <metal_stdlib>
+   using namespace metal;
+   kernel void gemm(device const float* A [[buffer(0)]],
+                    device const float* B [[buffer(1)]],
+                    device       float* C [[buffer(2)]],
+                    constant int4& dims    [[buffer(3)]],   // M,N,K,transB
+                    uint2 gid [[thread_position_in_grid]]) {
+     int M=dims.x, N=dims.y, K=dims.z, tB=dims.w;
+     if ((int)gid.y >= M || (int)gid.x >= N) return;
+     float acc = 0.0f;
+     for (int k=0;k<K;++k) {
+       float b = tB ? B[gid.x*K + k] : B[k*N + gid.x];
+       acc += A[gid.y*K + k] * b;
+     }
+     C[gid.y*N + gid.x] = acc;
+   }
+
+2) backend_metal.m (Objective-C):
+   - MTLCreateSystemDefaultDevice; carregar a library; pipeline state do kernel;
+   - newBufferWithBytes para A,B; newBuffer para C; setBuffer nos índices;
+   - dispatchThreads: MTLSizeMake(N,M,1); commit; waitUntilCompleted;
+   - ler C.contents; somar bias no host.
+
+3) Para produção, prefira MPSMatrixMultiplication (Metal Performance Shaders),
+   que já entrega GEMM otimizado para a GPU Apple.
+
+Validar contra src/backend_cpu.c com tiner-train --gradcheck.
